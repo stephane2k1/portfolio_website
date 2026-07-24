@@ -8,6 +8,7 @@ const inter = Inter({
 });
 
 export const metadata: Metadata = {
+  metadataBase: new URL("https://stephanekatende.com"),
   title: "Stephane Katende | Full-Stack Software Engineer",
   description:
     "Full-stack software engineer with a background in real-time systems, fintech, and cross-platform development.",
