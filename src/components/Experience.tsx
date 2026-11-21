@@ -1,4 +1,5 @@
 import FadeIn from "./FadeIn";
+import ScrollFadeArea from "./ScrollFadeArea";
 
 const experiences = [
   {
@@ -29,41 +30,40 @@ const experiences = [
 
 export default function Experience() {
   return (
-    <section id="experience" className="px-6 py-24 md:py-32">
+    <section id="experience" className="px-6 py-8 md:py-[2.667rem]">
       <div className="mx-auto max-w-3xl">
         <FadeIn>
-          <p className="text-xs font-semibold tracking-wider uppercase text-accent mb-2">
-            Experience
-          </p>
-          <h2 className="text-2xl sm:text-3xl font-bold tracking-tight mb-12">
-            Where I've worked
+          <h2 className="text-sm font-semibold tracking-wide text-accent mb-6">
+            Experience — Where I&apos;ve worked
           </h2>
         </FadeIn>
 
-        <div className="flex flex-col gap-12">
-          {experiences.map((exp, i) => (
-            <FadeIn key={exp.company} delay={i * 100}>
-              <div>
-                <div className="mb-3">
-                  <h3 className="text-base font-semibold">{exp.company}</h3>
-                  <p className="text-sm text-muted">{exp.role}</p>
-                  <p className="text-sm text-muted-dark">{exp.period}</p>
+        <ScrollFadeArea aria-label="Work experience">
+          <div className="flex flex-col gap-12">
+            {experiences.map((exp, i) => (
+              <FadeIn key={exp.company} delay={i * 100}>
+                <div>
+                  <div className="mb-3">
+                    <h3 className="text-base font-semibold">{exp.company}</h3>
+                    <p className="text-sm text-muted">{exp.role}</p>
+                    <p className="text-sm text-muted-dark">{exp.period}</p>
+                  </div>
+                  <ul className="space-y-2">
+                    {exp.bullets.map((bullet, j) => (
+                      <li
+                        key={j}
+                        className="text-sm text-muted leading-relaxed pl-4 relative"
+                      >
+                        <span className="absolute left-0 top-2 h-1 w-1 rounded-full bg-muted-dark" />
+                        {bullet}
+                      </li>
+                    ))}
+                  </ul>
                 </div>
-                <ul className="space-y-2">
-                  {exp.bullets.map((bullet, j) => (
-                    <li
-                      key={j}
-                      className="text-sm text-muted leading-relaxed pl-4 relative"
-                    >
-                      <span className="absolute left-0 top-2 h-1 w-1 rounded-full bg-muted-dark" />
-                      {bullet}
-                    </li>
-                  ))}
-                </ul>
-              </div>
-            </FadeIn>
-          ))}
-        </div>
+              </FadeIn>
+            ))}
+          </div>
+        </ScrollFadeArea>
       </div>
     </section>
   );

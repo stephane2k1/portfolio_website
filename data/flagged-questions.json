@@ -1,0 +1,72 @@
+[
+  {
+    "question": "what is his salary expectations",
+    "createdAt": "2026-10-27T00:58:04.947Z",
+    "visitorId": null,
+    "deviceType": null,
+    "region": null
+  },
+  {
+    "question": "Tell me more about Skills — Frontend.",
+    "createdAt": "2026-10-27T01:08:07.270Z",
+    "visitorId": null,
+    "deviceType": null,
+    "region": null
+  },
+  {
+    "question": "Tell me more about About.",
+    "createdAt": "2026-10-27T01:08:13.249Z",
+    "visitorId": null,
+    "deviceType": null,
+    "region": null
+  },
+  {
+    "question": "What is your salary expectation?",
+    "createdAt": "2026-10-27T01:10:09.285Z",
+    "visitorId": null,
+    "deviceType": null,
+    "region": null
+  },
+  {
+    "question": "Tell me more about About.",
+    "createdAt": "2026-10-27T01:14:52.167Z",
+    "visitorId": null,
+    "deviceType": null,
+    "region": null
+  },
+  {
+    "question": "What were the biggest challenges faced during the development of SpendTrails?",
+    "createdAt": "2026-10-27T01:38:26.482Z",
+    "visitorId": null,
+    "deviceType": null,
+    "region": null
+  },
+  {
+    "question": "what would your day to day look like at control tech?",
+    "createdAt": "2026-10-27T01:38:47.218Z",
+    "visitorId": null,
+    "deviceType": null,
+    "region": null
+  },
+  {
+    "question": "what time is it",
+    "createdAt": "2026-10-27T01:41:40.150Z",
+    "visitorId": "d21c9216-117d-42f0-8a01-090f952d686d",
+    "deviceType": "desktop",
+    "region": null
+  },
+  {
+    "question": "What technologies did you use for the mobile dashboards?",
+    "createdAt": "2026-10-27T02:16:30.200Z",
+    "visitorId": "d21c9216-117d-42f0-8a01-090f952d686d",
+    "deviceType": "desktop",
+    "region": null
+  },
+  {
+    "question": "hola",
+    "createdAt": "2026-11-17T23:01:48.156Z",
+    "visitorId": "a28818c3-4186-4c7b-9c3a-547dc8d1eb51",
+    "deviceType": "desktop",
+    "region": null
+  }
+]

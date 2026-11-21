@@ -20,6 +20,42 @@ You can start editing the page by modifying `app/page.tsx`. The page auto-update
 
 This project uses [`next/font`](https://nextjs.org/docs/app/building-your-application/optimizing/fonts) to automatically optimize and load [Geist](https://vercel.com/font), a new font family for Vercel.
 
+## Portfolio chat
+
+The floating chat answers questions using the portfolio's experience, project,
+education, and skills content. It retrieves relevant content with OpenAI
+embeddings and uses that context to generate a response. The small knowledge
+set lives in `content/portfolio/` as Markdown files. Documents are split by
+headings for retrieval, and their embeddings are cached until the source content
+changes, so a separate vector database is not needed.
+
+To enable it locally:
+
+1. Copy `.env.example` to `.env.local`.
+2. Set `OPENAI_API_KEY` in `.env.local` to your OpenAI API key.
+3. Run `npm run dev`.
+
+The API key is used only by the server and must not be added to client-side code.
+
+Chat history is saved in the visitor's browser using local storage and can be
+cleared from the chat header. It is not uploaded or shared between devices.
+
+To add or update context, create or edit a `.md` file in `content/portfolio/`.
+Use a top-level `#` heading for the document title and `##` headings to divide
+long documents into searchable sections. The chat reads all Markdown files in
+that folder automatically; no TypeScript changes or rebuild of embeddings are
+needed during local development.
+
+Questions the assistant cannot answer from the Markdown context are saved with
+a timestamp, an anonymous browser ID, a broad device category, and (when
+provided by the hosting platform) a country code to
+`data/flagged-questions.json` for local review. The anonymous ID is stored in
+the visitor's browser and is not their name; visitors can reset it by clearing
+site storage. No precise location or device model is collected. This file is
+git-ignored because questions may contain personal information. Local JSON-file
+storage is suitable for development, but is not durable across deployments on
+serverless hosts; use a persistent database or storage service for production.
+
 ## Learn More
 
 To learn more about Next.js, take a look at the following resources:

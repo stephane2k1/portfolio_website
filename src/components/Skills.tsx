@@ -1,4 +1,5 @@
 import FadeIn from "./FadeIn";
+import ScrollFadeArea from "./ScrollFadeArea";
 
 const skillGroups = [
   {
@@ -65,7 +66,7 @@ const skillGroups = [
 
 export default function Skills() {
   return (
-    <section id="skills" className="px-6 py-24 md:py-32">
+    <section id="skills" className="px-6 py-8 md:py-[2.667rem]">
       <div className="mx-auto max-w-3xl">
         <FadeIn>
           <p className="text-xs font-semibold tracking-wider uppercase text-accent mb-2">
@@ -76,27 +77,29 @@ export default function Skills() {
           </h2>
         </FadeIn>
 
-        <div className="space-y-8">
-          {skillGroups.map((group, i) => (
-            <FadeIn key={group.label} delay={i * 100}>
-              <div>
-                <p className="text-sm font-medium text-foreground mb-3">
-                  {group.label}
-                </p>
-                <div className="flex flex-wrap gap-2">
-                  {group.items.map((item) => (
-                    <span
-                      key={item}
-                      className="inline-flex items-center rounded-full border border-border bg-background px-3.5 py-1.5 text-sm text-foreground hover:border-accent hover:text-accent transition-colors cursor-default"
-                    >
-                      {item}
-                    </span>
-                  ))}
+        <ScrollFadeArea aria-label="Skills">
+          <div className="space-y-8">
+            {skillGroups.map((group, i) => (
+              <FadeIn key={group.label} delay={i * 100}>
+                <div>
+                  <p className="text-sm font-medium text-foreground mb-3">
+                    {group.label}
+                  </p>
+                  <div className="flex flex-wrap gap-2">
+                    {group.items.map((item) => (
+                      <span
+                        key={item}
+                        className="inline-flex items-center rounded-full border border-border bg-background px-3.5 py-1.5 text-sm text-foreground hover:border-accent hover:text-accent transition-colors cursor-default"
+                      >
+                        {item}
+                      </span>
+                    ))}
+                  </div>
                 </div>
-              </div>
-            </FadeIn>
-          ))}
-        </div>
+              </FadeIn>
+            ))}
+          </div>
+        </ScrollFadeArea>
       </div>
     </section>
   );

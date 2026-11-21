@@ -2,6 +2,7 @@
 
 import { useState, useEffect, useCallback } from "react";
 import Link from "next/link";
+import Image from "next/image";
 
 const navLinks = [
   { label: "Experience", href: "#experience" },
@@ -14,6 +15,8 @@ const navLinks = [
 export default function Nav() {
   const [scrolled, setScrolled] = useState(false);
   const [menuOpen, setMenuOpen] = useState(false);
+  const [profileVisible, setProfileVisible] = useState(true);
+  const [activeSection, setActiveSection] = useState(navLinks[0].href);
 
   useEffect(() => {
     const handleScroll = () => setScrolled(window.scrollY > 20);
@@ -22,14 +25,48 @@ export default function Nav() {
   }, []);
 
   useEffect(() => {
-    if (menuOpen) {
-      document.body.style.overflow = "hidden";
-    } else {
-      document.body.style.overflow = "";
-    }
-    return () => {
-      document.body.style.overflow = "";
+    const pictures = document.querySelectorAll("[data-profile-picture]");
+    const observer = new IntersectionObserver(
+      (entries) => {
+        for (const entry of entries) {
+          if (entry.target.getClientRects().length > 0) {
+            setProfileVisible(entry.isIntersecting);
+          }
+        }
+      },
+      { rootMargin: "-72px 0px 0px 0px" },
+    );
+
+    pictures.forEach((picture) => observer.observe(picture));
+    return () => observer.disconnect();
+  }, []);
+
+  useEffect(() => {
+    const updateActiveSection = () => {
+      const currentSection = [...navLinks]
+        .reverse()
+        .find((link) => {
+          const section = document.querySelector<HTMLElement>(link.href);
+          return section && section.getBoundingClientRect().top <= 140;
+        });
+
+      if (currentSection) setActiveSection(currentSection.href);
     };
+
+    updateActiveSection();
+    window.addEventListener("scroll", updateActiveSection, { passive: true });
+    return () => window.removeEventListener("scroll", updateActiveSection);
+  }, []);
+
+  useEffect(() => {
+    if (!menuOpen) return;
+
+    const handleKeyDown = (event: KeyboardEvent) => {
+      if (event.key === "Escape") setMenuOpen(false);
+    };
+
+    document.addEventListener("keydown", handleKeyDown);
+    return () => document.removeEventListener("keydown", handleKeyDown);
   }, [menuOpen]);
 
   const closeMenu = useCallback(() => setMenuOpen(false), []);
@@ -39,17 +76,27 @@ export default function Nav() {
       <header
         className={`fixed top-0 left-0 right-0 z-50 transition-all duration-300 ${
           scrolled
-            ? "bg-background/80 backdrop-blur-lg border-b border-border shadow-xs"
+            ? "bg-background border-b border-border shadow-xs"
             : "bg-transparent"
         }`}
       >
         <nav className="mx-auto max-w-4xl flex items-center justify-between px-6 py-4">
           <Link
             href="/"
-            className="text-sm font-semibold tracking-tight text-foreground"
+            className="flex items-center gap-2 text-sm font-semibold tracking-tight text-foreground"
             onClick={closeMenu}
           >
-            SK
+            {!profileVisible && (
+              <Image
+                src="/images/image.jpg"
+                alt=""
+                width={28}
+                height={28}
+                sizes="28px"
+                className="h-7 w-7 rounded-full object-cover ring-1 ring-border"
+              />
+            )}
+            <span>SK</span>
           </Link>
 
           {/* Desktop nav */}
@@ -91,26 +138,31 @@ export default function Nav() {
         </nav>
       </header>
 
-      {/* Mobile overlay */}
+      {/* Mobile navigation popover */}
       {menuOpen && (
         <div
-          className="fixed inset-0 z-40 bg-background/95 backdrop-blur-lg flex flex-col items-center justify-center md:hidden"
+          className="fixed inset-0 z-40 bg-foreground/5 backdrop-blur-[2px] md:hidden"
           onClick={closeMenu}
         >
-          <nav>
-            <ul className="flex flex-col items-center gap-8">
-              {navLinks.map((link, i) => (
-                <li
-                  key={link.href}
-                  style={{
-                    animationDelay: `${i * 80}ms`,
-                  }}
-                  className="animate-[fadeSlideIn_0.4s_ease-out_both]"
-                >
+          <nav
+            aria-label="Mobile navigation"
+            role="dialog"
+            aria-modal="true"
+            className="absolute right-4 top-[4.25rem] min-w-48 rounded-2xl border border-border/70 bg-background/75 p-2 shadow-xl backdrop-blur-xl"
+            onClick={(event) => event.stopPropagation()}
+          >
+            <ul className="flex flex-col gap-1">
+              {navLinks.map((link) => (
+                <li key={link.href}>
                   <Link
                     href={link.href}
                     onClick={closeMenu}
-                    className="text-xl font-medium text-muted hover:text-accent transition-colors"
+                    aria-current={activeSection === link.href ? "location" : undefined}
+                    className={`block rounded-xl px-4 py-3 text-sm font-medium transition-colors ${
+                      activeSection === link.href
+                        ? "bg-accent/10 text-accent"
+                        : "text-muted hover:bg-accent/5 hover:text-accent"
+                    }`}
                   >
                     {link.label}
                   </Link>

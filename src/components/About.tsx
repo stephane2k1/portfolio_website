@@ -23,7 +23,7 @@ const education = {
 
 export default function About() {
   return (
-    <section id="about" className="px-6 py-24 md:py-32">
+    <section id="about" className="px-6 py-8 md:py-[2.667rem]">
       <div className="mx-auto max-w-3xl">
         <FadeIn>
           <p className="text-xs font-semibold tracking-wider uppercase text-accent mb-2">
